@@ -1,6 +1,12 @@
-dbs
-venv
-assets
 __pycache__
-token
+venv
 
+dbs
+db.sqlite3
+db.sqlite3-shm
+db.sqlite3-wal
+
+assets
+
+token
+run.sh

@@ -18,11 +18,15 @@ class DataBase:
         self.cur.execute(command)
         self.con.commit()
 
-    def fetchResult(self, command):
+    def fetch1Result(self, command):
+        r = self.cur.execute(command)
+        self.con.commit()
+        return r.fetchone()
+    def fetch_Result(self, command):
         r = self.cur.execute(command)
         self.con.commit()
         return r.fetchall()
-    
+
     def opencon(self):
         self.con = sqlite3.connect(self.file)
         self.cur = self.con.cursor()
@@ -51,5 +55,6 @@ if __name__ == "__main__":
     while True:
         comando = input("Rodar comando sql: ")
         if comando in ["\x18", "exit", "sair"]:
+            d.closecon()
             exit()
-        print(d.fetchResult(comando))
+        print(d.fetch1Result(comando))
